@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Покедекс</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .error { color: red; background-color: #fdd; padding: 1rem; border-radius: 4px; }
+        .pokemon-list { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+        .pokemon-list li { background: #eee; padding: 5px 10px; border-radius: 20px; }
+        .search-form { margin: 2rem 0; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; }
+        .pokemon-details { border: 2px solid #333; padding: 1rem; border-radius: 8px; background-color: #f9f9f9; }
+        .pokemon-details h2 { margin-top: 0; }
+        .label { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Покедекс</h1>
+
+    <!-- Блок для отображения ошибок -->
+    {% if error_message %}
+        <div class="error">{{ error_message }}</div>
+    {% endif %}
+
+    <!-- Список первых 20 покемонов -->
+    <h2>Первые 20 покемонов</h2>
+    <ul class="pokemon-list">
+        {% for name in pokemon_names %}
+            <li>{{ name }}</li>
+        {% empty %}
+            <li>Список пока пуст.</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Форма для "ввода" имени покемона -->
+    <div class="search-form">
+        <h3>Узнать информацию о покемоне</h3>
+        <form method="post">
+            {% csrf_token %}
+            <label for="pokemon_name">Имя покемона:</label>
+            <input type="text" id="pokemon_name" name="pokemon_name" placeholder="например, clefairy" required>
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+
+    <!-- Блок с детальной информацией о найденном покемоне -->
+    {% if searched_pokemon %}
+        <div class="pokemon-details">
+            <h2>{{ searched_pokemon.name }}</h2>
+            <p><span class="label">Тип:</span> {{ searched_pokemon.types|join:", " }}</p>
+            <p><span class="label">Вес:</span> {{ searched_pokemon.weight }} кг</p>
+            <p><span class="label">Рост:</span> {{ searched_pokemon.height }} м</p>
+            <p><span class="label">Способности:</span> {{ searched_pokemon.abilities|join:", " }}</p>
+        </div>
+    {% endif %}
+
+</body>
+</html>
