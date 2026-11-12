@@ -1,0 +1,16 @@
+<!-- pokedex/templates/pokedex/battle_result.html -->
+{% extends 'pokedex/base.html' %}
+{% block content %}
+    <h1>Результат боя</h1>
+    <h2>Силы сторон:</h2>
+    <p>{{ p1.name|capfirst }} (Оценка: {{ p1_score }}) vs {{ p2.name|capfirst }} (Оценка: {{ p2_score }})</p>
+    <hr>
+    {% if winner %}
+        <h2 style="color: green;">Победил {{ winner.name|capfirst }}!</h2>
+        <p>{{ loser.name|capfirst }} отправляется на тренировку.</p>
+    {% else %}
+        <h2>Ничья!</h2>
+        <p>Силы оказались равны.</p>
+    {% endif %}
+    <a href="{% url 'battle' %}">Еще бой</a> | <a href="{% url 'pokemon_list' %}">Моя команда</a>
+{% endblock %}

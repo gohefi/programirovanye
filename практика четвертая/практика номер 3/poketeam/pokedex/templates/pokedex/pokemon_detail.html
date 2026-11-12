@@ -1,0 +1,17 @@
+<!-- pokedex/templates/pokedex/pokemon_detail.html -->
+{% extends 'pokedex/base.html' %}
+{% block content %}
+    <h1>{{ pokemon.name|capfirst }}</h1>
+    <img src="{{ pokemon.sprite_url }}" alt="{{ pokemon.name }}">
+    <p><strong>ID:</strong> {{ pokemon.pokeapi_id }}</p>
+    <p><strong>Рост:</strong> {{ pokemon.height }}</p>
+    <p><strong>Вес:</strong> {{ pokemon.weight }}</p>
+    <p><strong>Типы:</strong> {{ pokemon.types|join:", " }}</p>
+    <h2>Характеристики</h2>
+    <ul>
+        {% for stat, value in pokemon.stats.items %}
+            <li>{{ stat|capfirst }}: {{ value }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'pokemon_list' %}">Назад к команде</a>
+{% endblock %}

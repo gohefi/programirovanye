@@ -1,0 +1,23 @@
+<!-- pokedex/templates/pokedex/pokemon_list.html -->
+{% extends 'pokedex/base.html' %}
+{% block content %}
+    <h1>Моя команда Pokémon</h1>
+    <h2>Добавить покемона</h2>
+    <form method="post" action="{% url 'add_pokemon' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить в команду</button>
+    </form>
+    <hr>
+    <h2>Покемоны в команде</h2>
+    {% for pokemon in team %}
+        <div class="pokemon-card">
+            <img src="{{ pokemon.sprite_url }}" alt="{{ pokemon.name }}" width="80">
+            <h3><a href="{% url 'pokemon_detail' pokemon.id %}">{{ pokemon.name|capfirst }}</a></h3>
+            <p>Типы: {{ pokemon.types|join:", " }}</p>
+            <a href="{% url 'remove_pokemon' pokemon.id %}">Удалить</a>
+        </div>
+    {% empty %}
+        <p>Ваша команда пуста. Добавьте первого покемона!</p>
+    {% endfor %}
+{% endblock %}

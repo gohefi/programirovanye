@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фотографии собак</title>
+</head>
+<body>
+    <h1>Фотографии собак</h1>
+
+    <!-- Ссылка для возврата к списку пород -->
+    <p><a href="{% url 'breeds_list' %}">← Вернуться к списку пород</a></p>
+
+    <!-- Поле для повторного ввода пород -->
+    <form action="{% url 'dog_images' %}" method="get">
+        <label for="breeds">Породы (через запятую):</label>
+        <input type="text" id="breeds" name="breeds" value="{{ input_breeds }}" size="50">
+        <button type="submit">Обновить</button>
+    </form>
+
+    <hr>
+
+    {% if error_message %}
+        <p style="color: red;">{{ error_message }}</p>
+    {% endif %}
+
+    {% if images %}
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            {% for image_url in images %}
+                <div style="text-align: center;">
+                    <img src="{{ image_url }}" alt="Собака" style="max-width: 300px; max-height: 300px;">
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Изображения не найдены. Попробуйте ввести другие породы.</p>
+    {% endif %}
+</body>
+</html>

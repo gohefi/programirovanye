@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Породы собак</title>
+</head>
+<body>
+    <h1>Список всех пород собак</h1>
+
+    <!-- Нумерованный список пород -->
+    <ul>
+        {% for breed in breeds %}
+            <li>{{ breed }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <h2>Получить фото собак</h2>
+    <!-- Форма для ввода пород через запятую -->
+    <form action="{% url 'dog_images' %}" method="get">
+        <label for="breeds">Введите породы через запятую (например: african, chow, dingo):</label><br>
+        <input type="text" id="breeds" name="breeds" size="50" required>
+        <button type="submit">Показать фото</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!-- pokedex/templates/pokedex/search_results.html -->
+{% extends 'pokedex/base.html' %}
+{% block content %}
+    <h1>Поиск покемона</h1>
+    <form method="get" action="{% url 'search_pokemon' %}">
+        <input type="text" name="q" value="{{ query }}" placeholder="Имя покемона">
+        <button type="submit">Найти</button>
+    </form>
+    <hr>
+    {% if results %}
+        <h2>Результаты для "{{ query }}"</h2>
+        {% for pokemon in results %}
+            <div class="pokemon-card">
+                <img src="{{ pokemon.sprite_url }}" width="60">
+                <h3><a href="{% url 'pokemon_detail' pokemon.id %}">{{ pokemon.name|capfirst }}</a></h3>
+            </div>
+        {% endfor %}
+    {% elif query %}
+        <p>Покемон с именем "{{ query }}" не найден в вашей команде.</p>
+    {% endif %}
+{% endblock %}

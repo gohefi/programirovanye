@@ -1,0 +1,25 @@
+<!-- pokedex/templates/pokedex/battle.html -->
+{% extends 'pokedex/base.html' %}
+{% block content %}
+    <h1>Тренировочный бой</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="pokemon1">Покемон 1:</label>
+        <select name="pokemon1" id="pokemon1" required>
+            <option value="">-- Выберите --</option>
+            {% for p in team %}
+                <option value="{{ p.id }}">{{ p.name|capfirst }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <label for="pokemon2">Покемон 2:</label>
+        <select name="pokemon2" id="pokemon2" required>
+            <option value="">-- Выберите --</option>
+            {% for p in team %}
+                <option value="{{ p.id }}">{{ p.name|capfirst }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <button type="submit">Начать бой!</button>
+    </form>
+{% endblock %}
